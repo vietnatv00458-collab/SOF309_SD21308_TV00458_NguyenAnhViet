@@ -16,7 +16,6 @@
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.jupiter.version>5.10.2</junit.jupiter.version>
-        <selenium.version>4.54.0</selenium.version>
         <hibernate.version>6.6.59.Final</hibernate.version>
         <mssql-jdbc.version>13.6.3.jre11</mssql-jdbc.version>
         <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
@@ -118,27 +117,11 @@
         <!-- Thư viện để biên dịch code web (Controller/DAO/Entity) -->
         <!-- ============================================== -->
         <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>6.0.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
             <groupId>jakarta.persistence</groupId>
             <artifactId>jakarta.persistence-api</artifactId>
             <version>3.1.0</version>
         </dependency>
-        <!-- Nếu build báo thiếu package org.hibernate.* (do JPAUtil), bỏ comment dòng dưới:
-        <dependency>
-            <groupId>org.hibernate.orm</groupId>
-            <artifactId>hibernate-core</artifactId>
-            <version>6.4.4.Final</version>
-        </dependency>
-        -->
 
-        <!-- ============================================== -->
-        <!-- [Y4] SELENIUM WEBDRIVER CHO UI AUTOMATION     -->
-        <!-- ============================================== -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
