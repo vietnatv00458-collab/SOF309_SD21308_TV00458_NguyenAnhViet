@@ -1,16 +1,32 @@
-# ĐẶC TẢ NGHIỆP VỤ WEB CÁ NHÂN (SPECIFICATIONS)
-> *Dùng làm ngữ cảnh (Context) gửi cho AI để sinh Test Plan & Test Case chính xác theo dự án riêng của bạn.*
+# ĐẶC TẢ NGHIỆP VỤ DỰ ÁN QUẢN LÝ QUÁN CAFE
+
+## THÔNG TIN SINH VIÊN
+* **Họ và tên:** Nguyễn Anh Việt
+* **MSSV:** TV00458
+* **Dự án:** Quản lý Quán Cafe
 
 ---
 
 ## 1. THÔNG TIN DỰ ÁN
-* **Tên đề tài:** [Ví dụ: Website Bán Hàng Trực Tuyến]
-* **Công nghệ:** Java 17, Spring Boot, MySQL / H2
-* **URL chạy local:** `http://localhost:8080`
+* **Tên đề tài:** Hệ thống quản lý và đặt món tại quán cafe
+* **Công nghệ:** Java 25, Jakarta Servlet 6, JSP, Hibernate/JPA, SQL Server, Maven
+* **URL chạy local:** `http://localhost:8080/login`
+* **Cơ sở dữ liệu:** `QuanLyCafe`
+* **Vai trò:** Khách hàng, nhân viên, quản lý
 
-## 2. QUY TẮC NGHIỆP VỤ (BUSINESS RULES)
-* **Chức năng Đăng ký:** Form gồm `username` (5-20 ký tự), `email`, `password` (tối thiểu 8 ký tự, có ký tự đặc biệt), `confirmPassword`.
-* **Chức năng Đăng nhập:** Kiểm tra đúng tài khoản/mật khẩu $\rightarrow$ chuyển hướng về trang chủ; sai $\rightarrow$ báo lỗi.
-* **Chức năng CRUD kiểm thử (Ví dụ: Sản phẩm):**
-  * Thêm mới: Tên sản phẩm (bắt buộc, không trùng), Giá bán (> 0), Số lượng (>= 0).
-  * Sửa / Xóa: Có xác nhận trước khi xóa, cập nhật dữ liệu vào DB.
+## 2. NGHIỆP VỤ CHÍNH
+* Quản lý tài khoản khách hàng và nhân viên.
+* Đăng ký, đăng nhập, đăng xuất và khôi phục mật khẩu.
+* Xem, tìm kiếm, thêm, sửa, xóa sản phẩm cà phê.
+* Quản lý khách hàng, nhân viên, khuyến mãi, giỏ hàng và đặt hàng.
+* Theo dõi trạng thái và chi tiết đơn hàng.
+* Quản lý thanh toán, giao hàng và doanh thu trên dashboard.
+
+## 3. QUY TẮC NGHIỆP VỤ (BUSINESS RULES)
+* **Đăng ký:** Họ tên, số điện thoại và mật khẩu bắt buộc; mật khẩu tối thiểu 6 ký tự; xác nhận mật khẩu phải khớp; số điện thoại đã có tài khoản không được đăng ký lại.
+* **Đăng nhập:** Nhận số điện thoại/tên đăng nhập và mật khẩu; thông tin sai hiển thị “Sai số điện thoại hoặc mật khẩu!”; tài khoản hợp lệ được chuyển đến trang tương ứng với vai trò.
+* **Sản phẩm:** Tên sản phẩm bắt buộc; đơn giá không được âm; số lượng tồn phải là số nguyên và không âm; mã sản phẩm trùng được hệ thống tạo lại.
+* **Giỏ hàng:** Mã giỏ hàng và mã khách hàng bắt buộc; mã khách hàng phải tồn tại; mã giỏ hàng không được trùng.
+* **Đặt hàng:** Mã đặt hàng và mã khách hàng bắt buộc; tổng tiền không được âm; trạng thái đơn hàng phải thuộc danh mục hợp lệ.
+* **Chỉnh sửa đơn hàng:** Đơn đang làm hoặc đã hoàn thành không được chỉnh sửa.
+* **Xóa dữ liệu:** Hành động xóa quan trọng cần xác nhận trước và chỉ thực hiện với dữ liệu hợp lệ.

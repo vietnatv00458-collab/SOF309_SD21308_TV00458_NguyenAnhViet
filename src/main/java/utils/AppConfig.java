@@ -2,10 +2,8 @@ package utils;
 
 public final class AppConfig {
 
-    private static final String LOCAL_JDBC_URL =
-            "jdbc:sqlserver://DESKTOP-KE0S1RI;instanceName=SA;databaseName=QuanLyCafe;encrypt=true;trustServerCertificate=true;loginTimeout=30";
-    private static final String LOCAL_JDBC_USER = "sa";
-    private static final String LOCAL_JDBC_PASSWORD = "chu cuong";
+    private static final String DEFAULT_DB_HOST = "localhost";
+    private static final String DEFAULT_DB_NAME = "QuanLyCafe";
 
     private AppConfig() {
     }
@@ -28,21 +26,18 @@ public final class AppConfig {
 
         String host = firstNonBlank(
                 System.getProperty("db.host"),
-                System.getenv("DB_HOST")
+                System.getenv("DB_HOST"),
+                DEFAULT_DB_HOST
         );
-        if (host == null) {
-            return LOCAL_JDBC_URL;
-        }
 
         String port = firstNonBlank(
                 System.getProperty("db.port"),
-                System.getenv("DB_PORT"),
-                "1433"
+                System.getenv("DB_PORT")
         );
         String databaseName = firstNonBlank(
                 System.getProperty("db.name"),
                 System.getenv("DB_NAME"),
-                "QuanLyCafe"
+                DEFAULT_DB_NAME
         );
         String instanceName = firstNonBlank(
                 System.getProperty("db.instanceName"),
@@ -56,7 +51,7 @@ public final class AppConfig {
         boolean trustServerCertificate = Boolean.parseBoolean(firstNonBlank(
                 System.getProperty("db.trustServerCertificate"),
                 System.getenv("DB_TRUST_SERVER_CERTIFICATE"),
-                "true"
+                "false"
         ));
         String loginTimeout = firstNonBlank(
                 System.getProperty("db.loginTimeout"),
@@ -67,8 +62,10 @@ public final class AppConfig {
         StringBuilder url = new StringBuilder("jdbc:sqlserver://")
                 .append(host);
 
-        if (port != null && !port.trim().isEmpty()) {
+        if (port != null) {
             url.append(':').append(port.trim());
+        } else if (instanceName == null) {
+            url.append(":1433");
         }
 
         if (instanceName != null && !instanceName.trim().isEmpty()) {
@@ -83,19 +80,35 @@ public final class AppConfig {
     }
 
     public static String getJdbcUser() {
-        return firstNonBlank(
+        return requiredSetting(
                 System.getProperty("db.username"),
                 System.getenv("DB_USERNAME"),
-                LOCAL_JDBC_USER
+                "db.username",
+                "DB_USERNAME"
         );
     }
 
     public static String getJdbcPassword() {
-        return firstNonBlank(
+        return requiredSetting(
                 System.getProperty("db.password"),
                 System.getenv("DB_PASSWORD"),
-                LOCAL_JDBC_PASSWORD
+                "db.password",
+                "DB_PASSWORD"
         );
+    }
+
+    private static String requiredSetting(
+            String systemProperty,
+            String environmentVariable,
+            String propertyName,
+            String environmentName) {
+        String value = firstNonBlank(systemProperty, environmentVariable);
+        if (value == null) {
+            throw new IllegalStateException(
+                    "Missing database configuration. Set " + environmentName
+                            + " or the " + propertyName + " system property.");
+        }
+        return value;
     }
 
     private static String firstNonBlank(String... values) {

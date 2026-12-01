@@ -3,6 +3,53 @@
 > Giảng viên hướng dẫn: **ThS. Trần Quang Bình (binhtq7 - Thầy Mười Giáo)**  
 > 📖 [Xem Cẩm nang hướng dẫn chi tiết từng tuần (Tuần 1 đến Tuần 6)](./docs/HUONG_DAN_CHI_TIET_6_TUAN.md)
 
+## Chạy ứng dụng web
+
+Ứng dụng dùng JDK 25, Jakarta Servlet 6 và Apache Tomcat 10.1 trở lên. Đảm bảo
+`JAVA_HOME` trỏ đến JDK 25. Maven Wrapper được dùng để mọi máy và CI chạy cùng
+phiên bản Maven.
+
+1. Cài SQL Server, tạo database `QuanLyCafe` và chuẩn bị schema của ứng dụng.
+   Đảm bảo SQL Server cho phép TCP/IP kết nối qua cổng đã cấu hình.
+2. Trong PowerShell, cấu hình kết nối DB (không lưu mật khẩu vào Git):
+
+   ```powershell
+   $env:JAVA_HOME = "C:\Path\To\jdk-25"
+   $env:DB_HOST = "localhost"
+   $env:DB_PORT = "1433"
+   $env:DB_NAME = "QuanLyCafe"
+   $env:DB_USERNAME = "sa"
+   $env:DB_PASSWORD = "<mat-khau-SQL-Server>"
+   $env:DB_TRUST_SERVER_CERTIFICATE = "true"
+   ```
+
+   Có thể đặt `DB_JDBC_URL` thay cho `DB_HOST`, `DB_PORT` và `DB_NAME`. Với
+   SQL Server named instance, đặt thêm `DB_INSTANCE_NAME`. Với chứng chỉ TLS hợp
+   lệ, hãy để `DB_TRUST_SERVER_CERTIFICATE` là `false`; chỉ bật `true` cho SQL
+   Server local dùng chứng chỉ tự ký.
+3. Build và chạy kiểm thử:
+
+   ```powershell
+   .\mvnw.cmd --batch-mode clean verify
+   ```
+
+4. Deploy `target/ROOT.war` vào Tomcat 10.1+ trên Windows:
+
+   ```powershell
+   $env:CATALINA_HOME = "C:\Path\To\apache-tomcat-10.1"
+   Copy-Item .\target\ROOT.war "$env:CATALINA_HOME\webapps\ROOT.war" -Force
+   & "$env:CATALINA_HOME\bin\startup.bat"
+   ```
+
+   Mở `http://localhost:8080/login`.
+
+Trên Windows có thể chạy build bằng `.\mvnw.cmd --batch-mode clean verify`;
+trên macOS/Linux dùng `./mvnw --batch-mode clean verify`. CI cũng build WAR này
+và lưu WAR cùng báo cáo test thành artifact.
+
+Tên người dùng và mật khẩu DB được đọc từ biến môi trường hoặc Java system
+properties. Ứng dụng báo lỗi cấu hình rõ ràng nếu thiếu thông tin đăng nhập.
+
 ---
 
 ## 📌 PHẦN I. SƠ ĐỒ LUỒNG THỰC HIỆN (TIMELINE FLOW)

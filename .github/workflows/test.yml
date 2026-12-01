@@ -15,20 +15,22 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Set up JDK 17
+    - name: Set up JDK 25
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '25'
         distribution: 'temurin'
         cache: maven
 
-    - name: Run Tests
-      run: mvn clean test
+    - name: Build WAR and run tests
+      run: bash ./mvnw --batch-mode clean verify
 
-    - name: Upload Test Report
+    - name: Upload WAR and test reports
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports
-        path: target/surefire-reports/
+        name: web-app
+        path: |
+          target/ROOT.war
+          target/surefire-reports/
 
