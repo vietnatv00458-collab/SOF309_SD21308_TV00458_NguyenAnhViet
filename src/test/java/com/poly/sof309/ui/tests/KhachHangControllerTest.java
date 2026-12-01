@@ -1,4 +1,4 @@
-package com.poly.sof309.controllers;
+package com.poly.sof309.ui.tests;
 
 import dao.KhachHangDAO;
 import dao.TaiKhoanDAO;
@@ -23,6 +23,9 @@ import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /**
@@ -435,7 +438,7 @@ class KhachHangControllerTest {
 
     @Test
     @DisplayName("UT-KH-22: Lỗi DB khi xem danh sách -> ngoại lệ lan ra (Controller không bắt)")
-    void list_daoFails_propagates() {
+    void list_daoFails_propagates() throws Exception {
         when(dao.findAll()).thenThrow(new IllegalStateException("DB down"));
 
         IllegalStateException ex = assertThrows(IllegalStateException.class, () -> get(null));

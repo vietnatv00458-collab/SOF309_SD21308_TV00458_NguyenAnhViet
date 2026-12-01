@@ -29,6 +29,9 @@ import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 /**
@@ -354,7 +357,7 @@ class ChiTietGioHangControllerTest {
 
     @Test
     @DisplayName("UT-CTGH-10: Lỗi DB khi xem danh sách -> ngoại lệ lan ra (không bị bắt)")
-    void list_daoFails_propagatesRuntimeException() {
+    void list_daoFails_propagatesRuntimeException() throws Exception {
         when(chiTietDao.findAll()).thenThrow(new IllegalStateException("DB down"));
 
         IllegalStateException ex = assertThrows(IllegalStateException.class, () -> get(null));

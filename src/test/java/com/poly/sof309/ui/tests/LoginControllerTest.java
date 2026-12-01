@@ -1,4 +1,4 @@
-package com.poly.sof309.controllers;
+package com.poly.sof309.ui.tests;
 
 import dao.LoginDAO;
 import entity.TaiKhoan;
@@ -19,6 +19,9 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 /**
@@ -246,7 +249,7 @@ class LoginControllerTest {
     @CsvSource({
             "admin01,saiMatKhau,sai mật khẩu (TC-AUTH-06)",
             "khongco123,abc123,tài khoản không tồn tại (TC-AUTH-07)",
-            "' OR 1=1 --,x,chuỗi SQL injection chỉ được coi là dữ liệu (TC-AUTH-20)"
+            "''' OR 1=1 --',x,chuỗi SQL injection chỉ được coi là dữ liệu (TC-AUTH-20)"
     })
     @DisplayName("UT-AUTH-07: DAO trả null -> báo sai thông tin, KHÔNG tạo session")
     void failure_showsErrorAndNoSession(String loginId, String password, String moTa) throws Exception {

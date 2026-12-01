@@ -1,4 +1,4 @@
-package com.poly.sof309.controllers;
+package com.poly.sof309.ui.tests;
 
 import dao.KhachHangDAO;
 import dao.TaiKhoanDAO;
