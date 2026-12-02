@@ -1,4 +1,4 @@
-package com.poly.sof309.ui.tests;
+package com.poly.sof309.controllers;
 
 import dao.LoginDAO;
 import entity.TaiKhoan;

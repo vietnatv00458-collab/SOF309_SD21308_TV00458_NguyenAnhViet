@@ -3,48 +3,71 @@ package com.poly.sof309.ui.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-/**
- * =========================================================================
- * [Y4] MẪU PAGE OBJECT MODEL (POM) CHO TRANG ĐĂNG NHẬP
- * Class này chỉ quản lý các phần tử (Locator) và hành động trên trang Web.
- * =========================================================================
- */
-public class LoginPage {
-    private WebDriver driver;
+public class LoginPage extends BasePage {
 
-    // 1. Định nghĩa các Locator trên trang đăng nhập của web cá nhân
-    private By txtUsername = By.id("username");
-    private By txtPassword = By.id("password");
-    private By btnLogin = By.xpath("//button[@type='submit']");
-    private By lblErrorMessage = By.id("error-message");
+    private final By txtLoginId = By.id("loginId");
+    private final By txtPassword = By.id("password");
+    private final By btnLogin = By.cssSelector("form.login-form button[type='submit']");
+    private final By lnkRegister = By.cssSelector("a.btn-register");
+    private final By lnkForgot = By.cssSelector(".auth-links a");
+    private final By lblHeading = By.cssSelector(".login-box h2");
+    private final By lblError = By.cssSelector(".error-message");
 
-    public LoginPage(WebDriver driver) {
-        this.driver = driver;
+    private final String baseUrl;
+
+    public LoginPage(WebDriver driver, String baseUrl) {
+        super(driver);
+        this.baseUrl = baseUrl;
     }
 
-    // 2. Các hành động nghiệp vụ
-    public void enterUsername(String username) {
-        driver.findElement(txtUsername).clear();
-        driver.findElement(txtUsername).sendKeys(username);
+    public LoginPage open() {
+        open(baseUrl + "/login");
+        waitVisible(txtLoginId);
+        return this;
     }
 
-    public void enterPassword(String password) {
-        driver.findElement(txtPassword).clear();
-        driver.findElement(txtPassword).sendKeys(password);
+    public boolean isLoaded() {
+        return isVisible(txtLoginId) && isVisible(txtPassword) && isVisible(btnLogin);
+    }
+
+    public String getHeading() {
+        return textOf(lblHeading);
+    }
+
+    public LoginPage enterLoginId(String loginId) {
+        type(txtLoginId, loginId);
+        return this;
+    }
+
+    public LoginPage enterPassword(String password) {
+        type(txtPassword, password);
+        return this;
     }
 
     public void clickLogin() {
-        driver.findElement(btnLogin).click();
+        click(btnLogin);
     }
 
-    public void login(String username, String password) {
-        enterUsername(username);
+    public void login(String loginId, String password) {
+        enterLoginId(loginId);
         enterPassword(password);
         clickLogin();
     }
 
+    public boolean hasError() {
+        return isVisible(lblError);
+    }
+
     public String getErrorMessage() {
-        return driver.findElement(lblErrorMessage).getText();
+        return textOf(lblError);
+    }
+
+    public boolean isForgotPasswordLinkVisible() {
+        return isVisible(lnkForgot);
+    }
+
+    public RegisterPage clickRegisterLink() {
+        click(lnkRegister);
+        return new RegisterPage(driver, baseUrl);
     }
 }
-
