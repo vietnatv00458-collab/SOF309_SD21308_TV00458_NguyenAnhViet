@@ -34,28 +34,29 @@ public class LoginServlet extends HttpServlet {
         String password = trimToNull(request.getParameter("password"));
         String returnUrl = request.getParameter("returnUrl");
 
+        TaiKhoan tk;
         try {
-            LoginDAO loginDAO = new LoginDAO();
-            TaiKhoan tk = loginDAO.login(loginId, password);
-
-            if (tk != null) {
-                HttpSession session = request.getSession();
-                session.setAttribute("user", tk);
-                session.setAttribute("role", tk.getVaiTro());
-                if (loginId != null && loginId.matches("\\d{8,15}")) {
-                    session.setAttribute("loginPhone", loginId);
-                } else {
-                    session.removeAttribute("loginPhone");
-                }
-
-                response.sendRedirect(resolveRedirectUrl(request, tk.getVaiTro(), returnUrl));
-            } else {
-            request.setAttribute("error", "Sai số điện thoại hoặc mật khẩu!");
-                request.getRequestDispatcher("/views/auth/login.jsp").forward(request, response);
-            }
-        } catch (Exception e) {
+            tk = new LoginDAO().login(loginId, password);
+        } catch (RuntimeException e) {
             e.printStackTrace();
             request.setAttribute("error", "Không thể đăng nhập lúc này. Kiểm tra kết nối cơ sở dữ liệu.");
+            request.getRequestDispatcher("/views/auth/login.jsp").forward(request, response);
+            return;
+        }
+
+        if (tk != null) {
+            HttpSession session = request.getSession();
+            session.setAttribute("user", tk);
+            session.setAttribute("role", tk.getVaiTro());
+            if (loginId != null && loginId.matches("\\d{8,15}")) {
+                session.setAttribute("loginPhone", loginId);
+            } else {
+                session.removeAttribute("loginPhone");
+            }
+
+            response.sendRedirect(resolveRedirectUrl(request, tk.getVaiTro(), returnUrl));
+        } else {
+            request.setAttribute("error", "Sai số điện thoại hoặc mật khẩu!");
             request.getRequestDispatcher("/views/auth/login.jsp").forward(request, response);
         }
     }

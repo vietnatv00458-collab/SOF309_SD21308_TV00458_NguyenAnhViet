@@ -282,17 +282,16 @@ class LoginControllerTest {
     }
 
     @Test
-    @DisplayName("UT-AUTH-09: Quirk - lỗi redirect (IOException) bị bắt và báo nhầm là lỗi CSDL")
-    void redirectIOException_isReportedAsDatabaseError() throws Exception {
+    @DisplayName("UT-AUTH-09: IOException khi redirect được truyền lên container, không báo nhầm lỗi CSDL")
+    void redirectIOException_isPropagated() throws Exception {
         stubLogin("admin01", null, null, "Secret1", null);
         doThrow(new IOException("Mất kết nối")).when(response).sendRedirect(anyString());
 
         try (MockedConstruction<LoginDAO> ignored = daoReturning(taiKhoan("Admin"))) {
-            assertDoesNotThrow(() -> post());
+            assertThrows(IOException.class, () -> post());
         }
 
-        verify(request).setAttribute("error",
-                "Không thể đăng nhập lúc này. Kiểm tra kết nối cơ sở dữ liệu.");
+        verify(request, never()).setAttribute(eq("error"), anyString());
     }
 
     // ==================================================================
@@ -331,7 +330,6 @@ class LoginControllerTest {
             assertEquals("Không render được JSP", ex.getMessage());
         }
 
-        // Lần 1 trong try (đăng nhập sai), bị catch(Exception) bắt, lần 2 trong catch -> lan ra.
-        verify(dispatcher, times(2)).forward(any(), any());
+        verify(dispatcher, times(1)).forward(any(), any());
     }
 }
