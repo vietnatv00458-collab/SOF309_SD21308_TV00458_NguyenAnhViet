@@ -8,7 +8,7 @@
 
 ## 2. Prompt đã gửi cho AI
 
-> “Mình cần bạn làm cho mình đủ 6 tuần (1-6) trong link này để mình hoàn thành được file bài của mình…”
+> “Mình cần bạn hướng dẫn cho mình làm đủ 6 tuần (1-6) trong link này để mình hoàn thành được file bài của mình”
 
 ## 3. Kết quả AI sinh ra
 
