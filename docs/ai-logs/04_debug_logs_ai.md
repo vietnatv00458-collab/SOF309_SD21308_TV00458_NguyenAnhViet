@@ -7,7 +7,7 @@
 
 ## 2. Prompt đã gửi cho AI
 
-> “Báo cáo build có 162 unit test chạy, không lỗi; báo cáo TestNG lại ghi 36 test bị bỏ qua, nên đây là điểm mình sẽ kiểm tra kỹ hơn…”
+> “Báo cáo build có 162 unit test chạy, không lỗi; báo cáo TestNG lại ghi 36 test bị bỏ qua, nên đây là điểm mình sẽ kiểm tra kỹ hơn”
 
 Đây là nhận xét ban đầu trong cuộc trao đổi về ZIP đính kèm.
 
