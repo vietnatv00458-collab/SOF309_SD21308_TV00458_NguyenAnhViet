@@ -2,7 +2,7 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 03/12/2026.
+- Ngày ghi nhận: 08/12/2026.
 - Mã nguồn: `src/test/java/com/poly/sof309/ui/pages/`, `ui/tests/`, `ui/listeners/` và `testng.xml`.
 - Mục tiêu: rà soát POM, explicit wait, TestNG groups, DataProvider và ảnh khi test lỗi.
 

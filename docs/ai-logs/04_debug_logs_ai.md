@@ -2,12 +2,12 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 04/12/2026.
+- Ngày ghi nhận: 08/12/2026.
 - Mục tiêu: phân biệt lỗi ứng dụng với test bị bỏ qua do môi trường chưa sẵn sàng.
 
 ## 2. Prompt đã gửi cho AI
 
-> “Báo cáo build có 162 unit test chạy, không lỗi; báo cáo TestNG lại ghi 36 test bị bỏ qua, nên đây là điểm mình sẽ kiểm tra kỹ hơn”
+> “Báo cáo build có 162 unit test chạy, không lỗi; báo cáo TestNG lại ghi 36 test bị bỏ qua, nên đây là điểm mình sẽ kiểm tra kỹ hơn…”
 
 Đây là nhận xét ban đầu trong cuộc trao đổi về ZIP đính kèm.
 

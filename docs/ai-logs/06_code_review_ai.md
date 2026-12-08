@@ -2,13 +2,13 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 06/12/2026.
+- Ngày ghi nhận: 08/12/2026.
 - Phạm vi: Page Object, test UI, listener, Maven và CI.
 - Mục tiêu: nêu điểm tốt, rủi ro và việc cần hoàn tất trước bảo vệ.
 
 ## 2. Prompt đã gửi cho AI
 
-> “Mình cần bạn hướng dẫn cho mình làm đủ 6 tuần (1-6) trong link này để mình hoàn thành được file bài của mình”
+> “Mình cần bạn làm cho mình đủ 6 tuần (1-6) trong link này để mình hoàn thành được file bài của mình…”
 
 ## 3. Kết quả AI sinh ra
 
