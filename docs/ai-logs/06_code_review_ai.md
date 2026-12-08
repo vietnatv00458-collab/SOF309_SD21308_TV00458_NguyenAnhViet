@@ -2,7 +2,7 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 08/12/2026.
+- Ngày ghi nhận: 06/12/2026.
 - Phạm vi: Page Object, test UI, listener, Maven và CI.
 - Mục tiêu: nêu điểm tốt, rủi ro và việc cần hoàn tất trước bảo vệ.
 
