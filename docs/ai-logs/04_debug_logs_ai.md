@@ -2,7 +2,7 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 01/12/2026.
+- Ngày ghi nhận: 04/12/2026.
 - Mục tiêu: phân biệt lỗi ứng dụng với test bị bỏ qua do môi trường chưa sẵn sàng.
 
 ## 2. Prompt đã gửi cho AI
