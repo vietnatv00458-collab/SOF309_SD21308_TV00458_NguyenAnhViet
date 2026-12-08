@@ -1,6 +1,6 @@
 # Báo cáo kết quả kiểm thử
 
-**Ngày rà soát:** 08/12/2026  
+**Ngày rà soát:** 06/12/2026  
 **Commit nguồn:** `f1e505a` (`Merge branch 'main'...`)  
 **Môi trường:** Windows, Maven Wrapper 3.9.16, JDK 25, SQL Server/Tomcat chưa cấu hình cho lượt này.
 
