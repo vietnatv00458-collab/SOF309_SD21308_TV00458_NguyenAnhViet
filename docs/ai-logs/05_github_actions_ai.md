@@ -2,7 +2,7 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 08/12/2026.
+- Ngày ghi nhận: 01/12/2026.
 - Tệp: `.github/workflows/test.yml`.
 - Mục tiêu: xác nhận workflow build, triển khai Tomcat, chạy kiểm thử headless và lưu artifact.
 
