@@ -2,7 +2,7 @@
 
 ## 1. Ngữ cảnh và mục tiêu
 
-- Ngày ghi nhận: 01/12/2026.
+- Ngày ghi nhận: 02/12/2026.
 - Mã nguồn: `src/test/java/com/poly/sof309/controllers/` và `AppConfigTest`.
 - Mục tiêu: kiểm tra kỹ thuật JUnit, biên đầu vào, ngoại lệ và mức cô lập khỏi SQL Server.
 
