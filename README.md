@@ -50,6 +50,14 @@ và lưu WAR cùng báo cáo test thành artifact.
 Tên người dùng và mật khẩu DB được đọc từ biến môi trường hoặc Java system
 properties. Ứng dụng báo lỗi cấu hình rõ ràng nếu thiếu thông tin đăng nhập.
 
+## Hồ sơ kiểm thử và bảo vệ
+
+- [Đặc tả](docs/SPECIFICATIONS.md), [Test Plan](docs/TEST_PLAN.md) và [Test Case](docs/TEST_CASES.md).
+- [Báo cáo kết quả chạy](docs/TEST_RESULTS.md) phân biệt kết quả mới với report cũ trong ZIP đính kèm.
+- [Cấu hình local](docs/ENVIRONMENT.md) hướng dẫn dùng biến môi trường cho DB, SMTP và SePay.
+- [Nhật ký AI tuần 1–6](docs/ai-logs/) ghi lại phạm vi hỗ trợ và các giới hạn đã xác minh.
+- [Slide bảo vệ](docs/BAO_VE_SOF309.pptx) được đóng gói cùng ZIP nộp bài.
+
 ---
 
 ## 📌 PHẦN I. SƠ ĐỒ LUỒNG THỰC HIỆN (TIMELINE FLOW)

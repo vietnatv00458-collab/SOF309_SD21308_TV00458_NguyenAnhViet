@@ -26,6 +26,9 @@ bin/
 *.docx
 *.pptx
 *.xlsx
+!docs/BAO_VE_SOF309.pptx
+/src/main/resources/email.properties
+/src/main/resources/sepay.properties
 Note.md
 HUONG_DAN_TRIEN_KHAI_ASSIGNMENT_GITHUB.md
 01-syllabus-guidelines/

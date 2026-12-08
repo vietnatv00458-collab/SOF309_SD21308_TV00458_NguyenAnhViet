@@ -1,0 +1,9 @@
+# Copy to email.properties or set environment variables; never commit real credentials.
+mail.smtp.host=
+mail.smtp.port=587
+mail.smtp.starttls.enable=true
+mail.smtp.ssl.enable=false
+mail.smtp.username=
+mail.smtp.password=
+mail.from.address=
+mail.from.name=

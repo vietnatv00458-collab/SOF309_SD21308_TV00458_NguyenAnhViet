@@ -1,0 +1,8 @@
+# Copy to sepay.properties or set environment variables; never commit live keys.
+sepay.bankName=
+sepay.bankCode=
+sepay.accountNumber=
+sepay.accountName=
+sepay.paymentNote=
+sepay.apiKey=
+sepay.webhookSecret=
